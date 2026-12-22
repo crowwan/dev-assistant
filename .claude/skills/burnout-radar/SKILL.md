@@ -1,5 +1,7 @@
 # burnout-radar
 
+> 이 파일은 공개용 템플릿이다. 같은 폴더에 `SKILL.local.md` 가 있으면 그 파일을 읽고 그대로 따르며, 아래 내용은 쓰지 않는다.
+
 주간 Git 커밋 패턴을 분석하여 번아웃 위험도를 측정하고 Slack으로 리포트를 전송합니다.
 
 ## 사용법
@@ -20,7 +22,7 @@
 # 지난 주 월요일 (현재 날짜에서 1주 전 월요일)
 LAST_MONDAY=$(date -v-1w -v-mon +%Y-%m-%d)
 # 지난 주 일요일
-LAST_SUNDAY=$(date -v-1w -v-sun +%Y-%m-%d)
+LAST_SUNDAY=$(date -v-1w -v-mon -v+6d +%Y-%m-%d)
 
 # 주차 계산 (ISO week number)
 WEEK_NUM=$(date -v-1w +%Y-W%V)

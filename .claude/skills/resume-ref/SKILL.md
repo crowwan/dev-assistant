@@ -26,7 +26,7 @@
 
 ### 인자 파싱
 
-- `analyze`: Rallit 이력서 병렬 분석 → Reference 생성 (수동)
+- `analyze`: Rallit 이력서 분석 → Reference 생성 (수동)
 - `patterns`: sentence-patterns.md 내용 출력
 - `verbs`: action-verbs.md 내용 출력
 - `metrics`: metrics-examples.md 내용 출력
@@ -163,7 +163,7 @@ git log --oneline --since="6 months ago" --author="$(git config user.name)"
 
 ```
 입력: "fix: 정산 쿼리 N+1 문제 해결"
-출력: "정산 쿼리의 N+1 문제를 Batch Fetching으로 해결하여 API 응답 시간 60% 단축"
+출력: "정산 쿼리의 N+1 문제를 Batch Fetching으로 해결하여 API 응답 시간 단축 (수치 확인 필요)"
 ```
 
 **Step 4**: 이력서 md 파일 생성
@@ -201,7 +201,7 @@ fi
 
 ### 2. 정량적 성과 추가 권장
 
-- "API 개발" → "일 100만 요청 처리하는 API 개발"
+- "API 개발" → "[일 요청 수 확인 필요] 규모의 API 개발"
 ```
 
 ---
@@ -263,7 +263,7 @@ REFERENCE.section_guidelines: reference/section-guidelines.md 내용
 1) 이력서에 포함할 만한 "행동→결과" 성과만 식별하십시오.
 2) 성과별로 루브릭(임팩트·복잡도·오너십·정량화·적합도)을 1–5점으로 평가하고 합계(total)를 계산하세요.
 3) 약한 동사(예: 했다/만들었다/참여했다)는 금지. reference의 강한 동사로 교체 제안하세요.
-4) 수치가 없으면 합리적 범위를 추정하여 "~" 표기와 assumptions를 함께 제시하세요.
+4) 수치가 없으면 추정하지 말고 `[수치 확인 필요]`로 두고, 확인할 내용을 assumptions에 적으세요.
 5) sentence-patterns의 패턴 1/2를 기본으로 적용 가능한지 여부를 flag로 표기하세요.
 
 출력(JSON Lines)
@@ -276,7 +276,7 @@ REFERENCE.section_guidelines: reference/section-guidelines.md 내용
   "metrics": ["응답 시간 60% 단축"],
   "score": {"impact":1-5, "complexity":1-5, "ownership":1-5, "quant":1-5, "relevance":1-5, "total":0-25},
   "pattern_fit": {"p1": true|false, "p2": true|false},
-  "assumptions": ["추정 근거 (있는 경우)"],
+  "assumptions": ["확인할 수치 (있는 경우)"],
   "recommended": true|false   // total ≥ 16 권장
 }
 
@@ -317,7 +317,7 @@ REFERENCE.section_guidelines: reference/section-guidelines.md 내용
 
 제약
 - 제목/불릿은 action-verbs의 강한 동사 사용.
-- bullets는 sentence-patterns 패턴 1 또는 2를 따르고, metrics의 지표를 1개 이상 포함.
+- bullets는 sentence-patterns 패턴 1 또는 2를 따르고, 확인된 지표가 있으면 포함.
 ```
 
 ---
@@ -342,7 +342,7 @@ REFERENCE.section_guidelines: reference/section-guidelines.md 내용
 지시사항
 1) 각 성과에 대해 1–3개의 불릿을 생성하세요. 각 불릿은 2줄 이내.
 2) 불릿은 강한 동사로 시작하고, sentence-patterns의 패턴 1 또는 2를 적용하십시오.
-3) 결과(지표)를 명시하고, 지표가 모호한 경우 합리적 추정치를 "~"와 함께 제시하며 assumptions에 근거를 남기세요.
+3) 확인된 결과(지표)를 명시하세요. 수치를 모르면 추정하지 말고 `[수치 확인 필요]`로 두고, 확인할 내용을 assumptions에 적으세요.
 4) 기술 스택은 문장 내 자연스럽게 녹여 쓰되, 나열식은 피하십시오.
 5) 동일 의미의 중복 표현을 제거하고, 능동태를 사용하십시오.
 
@@ -350,12 +350,12 @@ REFERENCE.section_guidelines: reference/section-guidelines.md 내용
 {
   "title": "강한 동사 제목",
   "bullets": ["불릿1", "불릿2"],
-  "assumptions": ["추정 근거 (있는 경우)"]
+  "assumptions": ["확인할 수치 (있는 경우)"]
 }
 
 셀프 체크리스트 (통과하지 못하면 수정보완 후 출력)
 - [ ] 강한 동사 사용 (action-verbs Level 3+)
-- [ ] 정량 지표 포함 (metrics)
+- [ ] 지표는 입력에서 확인된 값만 사용
 - [ ] 패턴 1/2 적용
 - [ ] 중복/군더더기 없음, 능동태
 - [ ] 불릿당 2줄 이내

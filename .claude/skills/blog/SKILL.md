@@ -11,7 +11,7 @@ Claude Code 세션에서 블로그 소재를 발굴하고, 초안을 작성하�
 
 - **Sessions Directory**: `~/.claude/projects`
 - **Drafts Directory**: `./blog-posts`
-- **Style Guide**: `~/.claude/blog-writing-guide.md`
+- **Style Guide**: `/Users/kimjin-wan/Works/personal/dev-assistant/.claude/blog-writing-guide.md`
 - **Last Find Results**: `./blog-posts/.last-find.json` (번호 → 세션ID 매핑)
 
 ## Commands
@@ -48,15 +48,7 @@ Claude Code 세션에서 블로그 소재를 발굴하고, 초안을 작성하�
             .message.content' 2>/dev/null | head -30
 
    ### Step 3: 분석 결과 출력
-   JSON 형식으로:
-   {
-     "session_file": "{SESSION_FILE}",
-     "score": 7,
-     "type": "삽질/자동화/기술적용/문제해결/아키텍처",
-     "summary": "한 줄 요약",
-     "key_points": ["핵심 포인트 1", "핵심 포인트 2"],
-     "recommended": true/false
-   }
+   Step 1에서 읽은 분석 기준의 "4. 분석 결과 JSON 스키마" 형식으로 출력한다.
    ```
 
 4. 결과 집계 및 저장:
@@ -163,7 +155,7 @@ Claude Code 세션에서 블로그 소재를 발굴하고, 초안을 작성하�
 
 2. 스타일 가이드 로드:
    ```bash
-   cat ~/.claude/blog-writing-guide.md
+   cat /Users/kimjin-wan/Works/personal/dev-assistant/.claude/blog-writing-guide.md
    ```
 
 3. 초안 템플릿 로드:
@@ -361,4 +353,4 @@ velog 발행 실패
 
 - **분석 기준**: `./analyze-criteria.md`
 - **초안 템플릿**: `./draft-template.md`
-- **스타일 가이드**: `~/.claude/blog-writing-guide.md`
+- **스타일 가이드**: `/Users/kimjin-wan/Works/personal/dev-assistant/.claude/blog-writing-guide.md`
