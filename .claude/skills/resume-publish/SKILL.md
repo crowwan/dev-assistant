@@ -7,7 +7,7 @@
 ```bash
 /resume-publish sync      # resume-final.md -> resume 프로젝트 반영
 /resume-publish diff      # 현재 이력서 vs 초안 차이 확인
-/resume-publish push      # resume 프로젝트 커밋 + 푸시 (PDF 빌드 트리거)
+/resume-publish push      # resume 프로젝트 커밋 + PR (머지하면 PDF 빌드)
 /resume-publish status    # resume 프로젝트 현재 상태 확인
 ```
 
@@ -25,7 +25,7 @@ RESUME_PROJECT: ~/Works/personal/resume        # resume 프로젝트 루트
 
 - `sync`: 이력서 동기화
 - `diff`: 차이 확인
-- `push`: 커밋 + 푸시
+- `push`: 커밋 + PR
 - `status`: 프로젝트 상태 확인
 
 ---
@@ -56,12 +56,13 @@ fi
 
 3. 검토 결과를 사용자에게 보여주고, 개선 제안이 있으면 표시
 
-**Step 3**: 타겟 파일에 반영
+**Step 3**: 바뀔 내용을 보여 주고 승인받은 뒤 반영
 
-```bash
-TARGET="$HOME/Works/personal/resume/resume.md"
-cp "$SOURCE" "$TARGET"
-```
+resume 프로젝트의 `CLAUDE.md` 규칙을 따른다: 전체를 한 번에 덮어쓰지 않고, 확인되지 않은 수치는 넣지 않는다.
+
+1. `git -C ~/Works/personal/resume status --short resume.md` 로 커밋하지 않은 변경이 있는지 본다. 있으면 멈추고 사용자에게 알린다.
+2. `diff ~/Works/personal/resume/resume.md "$SOURCE"` 결과를 프로젝트(카드) 단위로 보여 준다.
+3. 사용자가 고른 부분만 `resume.md` 에 고쳐 넣는다. `resume.md` 에만 있는 내용은 지우기 전에 따로 묻는다.
 
 **Step 4**: 결과 출력
 
@@ -116,7 +117,7 @@ cd ~/Works/personal/resume && git diff resume.md
 
 ---
 
-### Case 3: `push` - 커밋 + 푸시
+### Case 3: `push` - 커밋 + PR
 
 **Step 1**: resume 프로젝트로 이동
 
@@ -136,18 +137,21 @@ git diff --stat
 변경 사항을 보여주고 커밋 메시지를 제안:
 
 ```
-커밋 메시지 제안: "docs: 이력서 업데이트 (YYYY-MM-DD)"
-이 내용으로 커밋하고 푸시할까요?
+커밋 메시지 제안: "docs(resume): 이력서 업데이트 (YYYY-MM-DD)"
+이 내용으로 브랜치에 커밋하고 PR 을 만들까요?
 ```
 
-**Step 4**: 커밋 + 푸시
+**Step 4**: 브랜치에 커밋 + PR
 
 사용자 승인 후:
 
 ```bash
+git switch -c docs/resume-YYYY-MM-DD
+git config --local user.email   # imagoworks.ai 면 멈춘다
 git add resume.md
-git commit -m "docs: 이력서 업데이트 (YYYY-MM-DD)"
-git push origin main
+git commit -m "docs(resume): 이력서 업데이트 (YYYY-MM-DD)"
+git push -u origin HEAD
+gh pr create --fill
 ```
 
 **Step 5**: GitHub Actions 빌드 상태 안내
@@ -155,8 +159,8 @@ git push origin main
 ```
 push 완료
   커밋: abc1234
-  브랜치: main
-  GitHub Actions에서 PDF 자동 빌드가 시작됩니다.
+  PR: <주소>
+  main 에 머지하면 GitHub Actions에서 PDF 자동 빌드가 시작됩니다.
   확인: https://github.com/{user}/{repo}/actions
 ```
 

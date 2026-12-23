@@ -155,7 +155,7 @@ echo "\n--- Slack Summary ---\n$SUMMARY"
 
 if [ -z "${DRY_RUN:-}" ]; then
   curl -s -X POST "$SLACK_WEBHOOK" -H 'Content-Type: application/json' \
-    -d "$(jq -n --arg t "$SUMMARY" '{text:$t}')" >/dev/null || true
+    -d "$(jq -n --arg t "$SUMMARY" '{blocks:[{type:"section",text:{type:"mrkdwn",text:($t|gsub("\\\\n";"\n")|.[0:3000])}}]}')" >/dev/null || true
   echo "Slack 전송 완료"
 else
   echo "DRY RUN - 전송 생략"
